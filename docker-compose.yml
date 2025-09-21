@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  app:
+    container_name: kaizen_app
+    image: kaizen
+    build:
+      context: ./
+      dockerfile: ./Dockerfile
+    environment:
+      PYTHONDONTWRITEBYTECODE: 1
+      PYTHONUNBUFFERED: 1
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+    expose:
+      - '3000'
+    networks:
+      - local-network
+
+networks:
+  local-network:
+    external: true
+    name: cc-localpc-docker-network
